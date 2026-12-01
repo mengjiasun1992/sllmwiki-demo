@@ -10,7 +10,8 @@ Classic failure modes of large-scale distributed systems (crashes, partitions, o
 
 In the order to read them.
 
-1. [Can you walk me through the classic failure modes in large scale distributed system and what are the common solutions to prevent or mitigate each one?](../narratives/what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md) · 11 min, needs [What is a distributed system?](../narratives/what-is-a-distributed-system.md)
+1. [Can you walk me through the classic failure modes in large scale distributed system and what are the common solutions to prevent or mitigate each one?](../narratives/what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md) · 12 min, needs [What is a distributed system?](../narratives/what-is-a-distributed-system.md)
+2. [How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?](../narratives/how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md) · 15 min (supporting), needs [What is a distributed system?](../narratives/what-is-a-distributed-system.md)
 
 ## Sources
 

@@ -10,7 +10,7 @@ Paged attention: storing the attention key-value cache in fixed-size blocks, as 
 
 In the order to read them.
 
-1. [Can you compare the classic attention mechanism and paged attention mechanism for transformer model architecture?](../narratives/how-does-classic-attention-compare-with-paged-attention-in-transformers.md) · 8 min
+1. [Can you compare the classic attention mechanism and paged attention mechanism for transformer model architecture?](../narratives/how-does-classic-attention-compare-with-paged-attention-in-transformers.md) · 9 min
 
 ## Sources
 

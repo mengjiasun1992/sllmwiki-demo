@@ -113,8 +113,8 @@ Three cases test the edge of the definition.
 
 ### 7.1 Where to go next
 
-- [Can you walk me through the classic failure modes in large scale distributed system and what are the common solutions to prevent or mitigate each one?](what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md) (about 11 min): Faults are certain; design so the whole survives some broken parts.
-- [How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?](how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md) (about 12 min): Each server votes once per term, so a term has at most one leader.
+- [Can you walk me through the classic failure modes in large scale distributed system and what are the common solutions to prevent or mitigate each one?](what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md) (about 12 min): Faults are certain; design so the whole survives some broken parts.
+- [How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?](how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md) (about 15 min): Each server votes once per term, so a term has at most one leader.
 - [What are the common design tenets and principles for distributed systems?](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md) (about 12 min): Faults are normal: the whole must survive broken parts.
 - [What does "Keeping CALM: When Distributed Consistency is Easy" argue, and is it worth reading in full?](what-does-keeping-calm-argue-and-is-it-worth-reading-in-full.md) (about 10 min): CALM: consistent and coordination-free if and only if monotonic.
 
