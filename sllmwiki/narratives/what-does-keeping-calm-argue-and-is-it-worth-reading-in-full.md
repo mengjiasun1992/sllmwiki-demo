@@ -1,5 +1,7 @@
 # What does "Keeping CALM: When Distributed Consistency is Easy" argue, and is it worth reading in full?
 
+*Read first: [What is a distributed system?](what-is-a-distributed-system.md) ([Before you read](#91-before-you-read)).*
+
 ## 1. Abstract
 
 Engineers who build replicated services pay for consistency with coordination, and need to know when they can skip it. Hellerstein and Alvaro's nine-page paper answers with the CALM theorem: a program can run consistently without coordination exactly when it is monotonic, so more input never retracts an earlier output. It argues from two graph problems, then draws consequences for CAP and design. Read it in full if you design replicated systems.
@@ -171,13 +173,23 @@ A reading path through the paper:
 
 The verdict [→]: read it, following the path above, if you design replicated services or storage and want a principled test for when coordination can go; it is short, and its examples carry the argument. Skip it if you know CRDTs and the CALM statement already. For the proof itself, read Ameloot et al.
 
-## 9. References
+## 9. Appendix
 
-### 9.1 Sources read
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 9.1 Before you read
+
+- [What is a distributed system?](what-is-a-distributed-system.md) (about 6 min): Nodes with private memory work on one task, communicating only by messages.
+
+<!-- /sllmwiki:reading-order -->
+
+## 10. References
+
+### 10.1 Sources read
 
 - [calm-theorem-keeping-calm](../sources/calm-theorem-keeping-calm.md): the whole work.
 
-### 9.2 Citations
+### 10.2 Citations
 
 1. [calm-theorem-keeping-calm: 1.1 The High Cost of Coordination](../sources/calm-theorem-keeping-calm.md#11-the-high-cost-of-coordination)
 2. [calm-theorem-keeping-calm: 1.2 Stay in Your Lane: The Perfect Freeway](../sources/calm-theorem-keeping-calm.md#12-stay-in-your-lane-the-perfect-freeway)
@@ -200,14 +212,14 @@ The verdict [→]: read it, following the path above, if you design replicated s
 19. [calm-theorem-keeping-calm: 4.3 Analyzing Non-Monotonic Code](../sources/calm-theorem-keeping-calm.md#43-analyzing-non-monotonic-code)
 20. [calm-theorem-keeping-calm: 4.4 Stochastic CALM](../sources/calm-theorem-keeping-calm.md#44-stochastic-calm)
 
-## 10. Metadata
+## 11. Metadata
 
 - **Version:** 2.1
 - **Template:** skim_read
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-24
-- **Last modified:** 2026-11-24
+- **Last modified:** 2026-12-01
 - **Words:** 2,209 (about 10 min)
 - **History:**
   - 2.1 (2026-11-24): Lint: CAP's consistency (linearizability) kept apart from CALM's (confluence); checkout no longer the example of a step that stays non-monotonic; coordination defined as more than data exchange; the deadlock example's two edges stated; the arc labelled by the paper's sections; uncited statements of the paper cited

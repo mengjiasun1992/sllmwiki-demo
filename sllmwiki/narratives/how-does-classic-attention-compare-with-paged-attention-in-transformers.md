@@ -109,7 +109,13 @@ A setting matters because a wrong value costs throughput on the workload it was 
 - **Expecting different answers.** Paged attention computes the same attention [\[3\]](../sources/paged-attention-kwon-sosp2023.md#41-pagedattention). If outputs differ, look at the implementation, not the mechanism [→].
 - **Reading the headline as universal.** The paper's 2 to 4 times throughput is against FasterTransformer and Orca at the same latency, and grows with longer sequences, larger models and more complex decoding [\[9\]](../sources/paged-attention-kwon-sosp2023.md#abstract). Against Orca (Oracle), which knows every output length, it is 1.7 to 2.7 times on ShareGPT [\[7\]](../sources/paged-attention-kwon-sosp2023.md#62-basic-sampling). With short requests and plentiful memory, the gap narrows [\[7\]](../sources/paged-attention-kwon-sosp2023.md#62-basic-sampling).
 
-## 8. Where to go next
+## 8. Appendix
+
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 8.1 Where to go next
+
+<!-- /sllmwiki:reading-order -->
 
 - How does vLLM schedule requests across GPUs?
 - How does FlashAttention speed up the attention arithmetic itself?
@@ -147,8 +153,8 @@ A setting matters because a wrong value costs throughput on the workload it was 
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-27
-- **Last modified:** 2026-11-24
-- **Words:** 1,813 (about 8 min)
+- **Last modified:** 2026-12-01
+- **Words:** 1,810 (about 8 min)
 - **History:**
   - 2.2 (2026-11-24): An SVG figure drawn from the narrative's own cited numbers, where a chart shows what a diagram can't
   - 2.1 (2026-11-24): Lint: classic attention comes closest rather than wins when memory is plentiful; Orca (Oracle) as an upper bound and the Orca (Max) and FasterTransformer gaps; the baselines introduced; the default block size cited to its section; one name per candidate; why each dimension matters

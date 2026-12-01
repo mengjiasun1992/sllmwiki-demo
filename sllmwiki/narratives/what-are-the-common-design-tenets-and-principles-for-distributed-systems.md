@@ -1,5 +1,7 @@
 # What are the common design tenets and principles for distributed systems?
 
+*Read first: [What is a distributed system?](what-is-a-distributed-system.md) ([Before you read](#91-before-you-read)).*
+
 ## 1. Abstract
 
 Engineers who build a service on many machines need a short list of principles that keeps it working while parts of it break. The authoritative lists start from one stance: faults are normal, so design for them. Four groups follow from it: contain each failure at the call where it happens; spread work and data so no single part matters; decide on purpose what replicas show and in what order; and keep the system operable through rehearsal, automation and small changes.
@@ -182,9 +184,18 @@ Learn the groups in the map's order. Then ask of a design like the shop's:
 4. During a partition, which operations stay available, and which refuse?
 5. Can a change reach one server first?
 
-## 9. Where to go next
+## 9. Appendix
 
-- [What is a distributed system?](what-is-a-distributed-system.md): why these principles are needed.
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 9.1 Before you read
+
+- [What is a distributed system?](what-is-a-distributed-system.md) (about 6 min): Nodes with private memory work on one task, communicating only by messages.
+
+### 9.2 Where to go next
+
+<!-- /sllmwiki:reading-order -->
+
 - [The failure-modes survey](what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md): each failure the first two groups and the last one defend against, with its remedies.
 - [How Raft elects a leader](how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md): a majority keeping replicas consistent through a partition.
 - [The CALM primer](what-does-keeping-calm-argue-and-is-it-worth-reading-in-full.md): when coordination can be avoided altogether.
@@ -253,8 +264,8 @@ Learn the groups in the map's order. Then ask of a design like the shop's:
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-23
-- **Last modified:** 2026-11-24
-- **Words:** 2,760 (about 12 min)
+- **Last modified:** 2026-12-01
+- **Words:** 2,746 (about 12 min)
 - **History:**
   - 3.1 (2026-11-24): Lint: retries and failure containment named and linked to the failure-modes survey rather than re-explained; one layer of retries, not a budget, answers layered retries; faults, not failures, are normal; the shop's stock example no longer uses the method the item warns against; change in small steps, as the sources say; partition worded as the other narratives word it
   - 3.0 (2026-11-24): Regenerated under sllmwiki 1.4.0's guides: a new spine on the shop's checkout; five groups in a map before the items; mechanisms the failure-modes survey covers linked instead of repeated; worked tensions (replicas against faults, nines against cost); statement headings, with the two linked headings kept

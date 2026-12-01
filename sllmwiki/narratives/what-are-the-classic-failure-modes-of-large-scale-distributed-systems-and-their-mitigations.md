@@ -1,5 +1,7 @@
 # Can you walk me through the classic failure modes in large scale distributed system and what are the common solutions to prevent or mitigate each one?
 
+*Read first: [What is a distributed system?](what-is-a-distributed-system.md) ([Before you read](#91-before-you-read)).*
+
 ## 1. Abstract
 
 Engineers who build or run services across many machines need to know how such systems fail and what the standard defences are. The classic failure modes fall into four groups: parts break, the network misbehaves, load turns a small fault into a collapse, and people break the system with changes. Each has a well-known remedy: redundancy and failure detection, timeouts with bounded retries, majorities, throttling and isolation, and gradual, automated change.
@@ -152,10 +154,19 @@ Ask these questions of each remote call in a design like the shop's checkout:
 5. Under overload, what is shed first?
 6. Does a change reach one node before all of them?
 
-## 9. Where to go next
+## 9. Appendix
+
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 9.1 Before you read
+
+- [What is a distributed system?](what-is-a-distributed-system.md) (about 6 min): Nodes with private memory work on one task, communicating only by messages.
+
+### 9.2 Where to go next
+
+<!-- /sllmwiki:reading-order -->
 
 - [What are the common design tenets and principles for distributed systems?](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md): the same defences, organized as principles.
-- [What is a distributed system?](what-is-a-distributed-system.md): why partial failure is the defining difficulty.
 - How should timeouts, retries and backoff be set?
 - How do circuit breakers and bulkheads stop a cascading failure?
 - What are metastable failures, and how do systems escape them?
@@ -214,8 +225,8 @@ Ask these questions of each remote call in a design like the shop's checkout:
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-27
-- **Last modified:** 2026-11-24
-- **Words:** 2,484 (about 11 min)
+- **Last modified:** 2026-12-01
+- **Words:** 2,468 (about 11 min)
 - **History:**
   - 2.2 (2026-11-24): An SVG figure drawn from the narrative's own cited numbers, where a chart shows what a diagram can't
   - 2.1 (2026-11-24): Lint: the retry arithmetic (3 × 3 tries), the majority bound, failure detectors as the source states them, split brain consistent with the Raft narrative and linked to its walkthrough, the shop example completed and the Gmail case told once, left-out fallacies named, and smaller wording fixes

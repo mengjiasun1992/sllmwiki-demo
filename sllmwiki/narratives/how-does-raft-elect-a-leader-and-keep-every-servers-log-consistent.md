@@ -1,5 +1,7 @@
 # How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?
 
+*Read first: [What is a distributed system?](what-is-a-distributed-system.md) ([Before you read](#81-before-you-read)).*
+
 ## 1. Abstract
 
 Teams that run a service on Raft need its servers to agree on one history, even through crashes and network partitions. Raft elects at most one leader per term by majority vote, and only that leader adds entries to the log. An entry is committed once a majority of servers stores it. A server votes only for a candidate whose log is at least as up to date as its own. Any two majorities share a server, so every new leader already holds every committed entry.
@@ -104,7 +106,7 @@ stateDiagram-v2
 
 In the example, S3 times out after the partition, wins the election and serves the write; after the network heals, S1 learns of term 3 and S3 repairs the diverged logs.
 
-1. **Follower to candidate.** S3, S4 and S5 stop receiving S1's heartbeats [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). S3's timer fires first: S3 moves to term 3, votes for itself and sends RequestVote to the other four servers [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). S1 never hears it and still believes it leads term 2 [\[5\]](../sources/distributed-systems-kleppmann-cambridge-notes.md#introduction-to-consensus). A variant, [Pre-Vote](#91-pre-vote-keeps-a-cut-off-server-from-forcing-an-election), adds a check before this step.
+1. **Follower to candidate.** S3, S4 and S5 stop receiving S1's heartbeats [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). S3's timer fires first: S3 moves to term 3, votes for itself and sends RequestVote to the other four servers [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). S1 never hears it and still believes it leads term 2 [\[5\]](../sources/distributed-systems-kleppmann-cambridge-notes.md#introduction-to-consensus). A variant, [Pre-Vote](#83-pre-vote-keeps-a-cut-off-server-from-forcing-an-election), adds a check before this step.
 2. **Candidate to leader.** S4 and S5 have not voted in term 3. S3's last entry is index 4, term 2, the same as theirs, so its log is at least as up to date [\[4\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#election-restriction). Both vote for S3, which with its own vote has 3 of 5 and leads term 3 [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). A rival could collect at most the two votes left, S1's and S2's, so term 3 has one leader [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election).
 3. **Candidate to candidate.** Had S4's timer fired within 15 ms of S3's, before S3's RequestVote reached it, the two would split the votes: each votes for itself, S5 can give only one more, and neither reaches 3 [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). Each would wait a new random timeout and retry in a higher term [\[6\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#leader-election). Each term's election fails with the same split-vote rate $p$, independently, so the number of terms needed is geometric, with mean $1/(1-p)$. At a high $p = 0.5$ that is $1/(1-0.5) = 2$ terms; the recommended timeout range keeps $p$ under 0.4, which gives $1/(1-0.4) \approx 1.7$ terms [\[12\]](../sources/raft-ongaro-dissertation-ch9-leader-election.md#leader-election-evaluation).
 
@@ -147,27 +149,35 @@ A crashed follower or candidate misses RPCs; they are retried indefinitely, and 
 
 **Lost stable storage.** A server that loses its persisted state cannot rejoin under its old identity. If a majority loses it, log entries may be lost [\[15\]](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#persisted-state-and-server-restarts).
 
-## 8. Where to go next
+## 8. Appendix
+
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 8.1 Before you read
+
+- [What is a distributed system?](what-is-a-distributed-system.md) (about 6 min): Nodes with private memory work on one task, communicating only by messages.
+
+### 8.2 Where to go next
+
+<!-- /sllmwiki:reading-order -->
 
 - How does a Raft leader serve reads without stale data? The etcd library offers read-index and lease-based reads [\[19\]](../sources/raft-etcd-raft-readme.md#features).
 - How does Raft add or remove servers safely?
 
-## 9. Appendix
-
-### 9.1 Pre-Vote keeps a cut-off server from forcing an election
+### 8.3 Pre-Vote keeps a cut-off server from forcing an election
 
 Change the example in one way: after S3 leads term 3, S5 alone is cut off. S5 hears no heartbeats, so it times out again and again, raising its term each time without winning. When it reconnects, its higher term reaches S3 and forces S3 to step down, costing an election [\[20\]](../sources/raft-ongaro-dissertation-ch9-leader-election.md#preventing-disruptions-when-a-server-rejoins-the-cluster). With Pre-Vote, a candidate raises its term only after a majority says it would grant its vote: its log is up to date enough, and they have heard no leader for an election timeout [\[20\]](../sources/raft-ongaro-dissertation-ch9-leader-election.md#preventing-disruptions-when-a-server-rejoins-the-cluster). A cut-off server never gets that answer, so it rejoins in its old term [\[20\]](../sources/raft-ongaro-dissertation-ch9-leader-election.md#preventing-disruptions-when-a-server-rejoins-the-cluster). Its author recommends it where robustness matters, and it barely slows elections [\[20\]](../sources/raft-ongaro-dissertation-ch9-leader-election.md#preventing-disruptions-when-a-server-rejoins-the-cluster).
 
-## 10. References
+## 9. References
 
-### 10.1 Sources read
+### 9.1 Sources read
 
 - [raft-ongaro-dissertation-ch3-basic-raft](../sources/raft-ongaro-dissertation-ch3-basic-raft.md): the specification: roles, terms, elections, replication, the vote rule, the commit rule, crashes, persistence and timing.
 - [raft-ongaro-dissertation-ch9-leader-election](../sources/raft-ongaro-dissertation-ch9-leader-election.md): election performance, the timeout rule of thumb, FLP and Pre-Vote.
 - [distributed-systems-kleppmann-cambridge-notes](../sources/distributed-systems-kleppmann-cambridge-notes.md): the system model, split brain, and why an old leader cannot decide.
 - [raft-etcd-raft-readme](../sources/raft-etcd-raft-readme.md): production use, persisting before sending, and reads.
 
-### 10.2 Citations
+### 9.2 Citations
 
 1. [raft-ongaro-dissertation-ch3-basic-raft: basics](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#basics)
 2. [raft-ongaro-dissertation-ch3-basic-raft: Log replication](../sources/raft-ongaro-dissertation-ch3-basic-raft.md#log-replication)
@@ -190,15 +200,15 @@ Change the example in one way: after S3 leads term 3, S5 alone is cut off. S5 he
 19. [raft-etcd-raft-readme: Features](../sources/raft-etcd-raft-readme.md#features)
 20. [raft-ongaro-dissertation-ch9-leader-election: Preventing disruptions when a server rejoins the cluster](../sources/raft-ongaro-dissertation-ch9-leader-election.md#preventing-disruptions-when-a-server-rejoins-the-cluster)
 
-## 11. Metadata
+## 10. Metadata
 
 - **Version:** 2.2
 - **Template:** technical_brief_overview
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-27
-- **Last modified:** 2026-11-24
-- **Words:** 2,764 (about 12 min)
+- **Last modified:** 2026-12-01
+- **Words:** 2,759 (about 12 min)
 - **History:**
   - 2.2 (2026-11-24): An SVG figure drawn from the narrative's own cited numbers, where a chart shows what a diagram can't
   - 2.1 (2026-11-24): Lint: Pre-Vote's example uses a cut-off follower, not the leader; the overlap arithmetic and the definition of up to date written out; steps 3 and 4 worked on the example; the timing rules' tension stated; partition, not split, for the network event; leadership transfer marked as an optional extension

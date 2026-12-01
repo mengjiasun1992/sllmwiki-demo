@@ -107,13 +107,18 @@ Three cases test the edge of the definition.
 
 **The common mistake is to trust the network.** Peter Deutsch listed the false assumptions newcomers make: a reliable, secure, homogeneous network with fixed topology, zero latency and transport cost, infinite bandwidth and one administrator [\[11\]](../sources/distributed-systems-van-steen-tanenbaum-brief-intro.md#35-pitfalls). [Distrust the network](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md#512-distrust-the-network) answers them.
 
-## 7. Where to go next
+## 7. Appendix
 
-- [Can a timeout tell a slow node from a dead one?](what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md#512-a-slow-node-looks-like-a-dead-one)
-- [How can a resent payment avoid charging twice?](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md#522-make-operations-idempotent)
-- [How do nodes order events without a global clock?](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md#542-order-events-without-a-global-clock)
-- [How do nodes agree on one history despite faults?](how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md)
-- [What does a system give up when a partition splits it?](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md#541-choose-consistency-deliberately)
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 7.1 Where to go next
+
+- [Can you walk me through the classic failure modes in large scale distributed system and what are the common solutions to prevent or mitigate each one?](what-are-the-classic-failure-modes-of-large-scale-distributed-systems-and-their-mitigations.md) (about 11 min): Faults are certain; design so the whole survives some broken parts.
+- [How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?](how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md) (about 12 min): Each server votes once per term, so a term has at most one leader.
+- [What are the common design tenets and principles for distributed systems?](what-are-the-common-design-tenets-and-principles-for-distributed-systems.md) (about 12 min): Faults are normal: the whole must survive broken parts.
+- [What does "Keeping CALM: When Distributed Consistency is Easy" argue, and is it worth reading in full?](what-does-keeping-calm-argue-and-is-it-worth-reading-in-full.md) (about 10 min): CALM: consistent and coordination-free if and only if monotonic.
+
+<!-- /sllmwiki:reading-order -->
 
 ## 8. References
 
@@ -144,8 +149,8 @@ Three cases test the edge of the definition.
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-23
-- **Last modified:** 2026-11-24
-- **Words:** 1,418 (about 6 min)
+- **Last modified:** 2026-12-01
+- **Words:** 1,360 (about 6 min)
 - **History:**
   - 2.1 (2026-11-24): Lint: coherence stated as the sources' disagreement, not settled silently; nodes as computers or processes; one name for the payment's four parties; communicate rather than coordinate, matching the wiki's narrower sense; timeout before resend, as in the figure
   - 2.0 (2026-11-24): Regenerated under sllmwiki 1.4.0's guides: a new spine on one card payment, set up once; fault and failure named as the failure-modes survey names them; a lost reply's unknown outcome drawn as a sequence; boundaries with parallel computing and networking in one table
