@@ -1,6 +1,6 @@
 # simple-moving-average
 
-<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check --fix; edit tags.yaml and the manifests instead -->
+<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check; edit tags.yaml and the manifests instead -->
 
 Simple and weighted windowed moving averages, the alternatives to an EWMA
 
@@ -8,8 +8,10 @@ Simple and weighted windowed moving averages, the alternatives to an EWMA
 
 ## Narratives
 
-- [When should software use an EWMA instead of other moving averages?](../narratives/when-should-software-use-an-ewma-instead-of-other-moving-averages.md) · 9 min
-- [What is an EWMA (exponentially weighted moving average), and how does it work?](../narratives/what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md) · 12 min (supporting)
+In the order to read them.
+
+1. [What is an EWMA (exponentially weighted moving average), and how does it work?](../narratives/what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md) · 12 min (supporting)
+2. [When should software use an EWMA instead of other moving averages?](../narratives/when-should-software-use-an-ewma-instead-of-other-moving-averages.md) · 9 min
 
 ## Sources
 

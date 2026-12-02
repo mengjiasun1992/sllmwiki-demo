@@ -1,6 +1,6 @@
 # transformer-architecture
 
-<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check --fix; edit tags.yaml and the manifests instead -->
+<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check; edit tags.yaml and the manifests instead -->
 
 Transformer models: the attention-based network design behind modern language models
 
@@ -12,7 +12,9 @@ Transformer models: the attention-based network design behind modern language mo
 
 ## Narratives
 
-- [Can you compare the classic attention mechanism and paged attention mechanism for transformer model architecture?](../narratives/how-does-classic-attention-compare-with-paged-attention-in-transformers.md) · 8 min (supporting)
+In the order to read them.
+
+1. [Can you compare the classic attention mechanism and paged attention mechanism for transformer model architecture?](../narratives/how-does-classic-attention-compare-with-paged-attention-in-transformers.md) · 9 min (supporting)
 
 ## Sources
 

@@ -1,5 +1,7 @@
 # When should software use an EWMA instead of other moving averages?
 
+*Read first: [What is an EWMA (exponentially weighted moving average), and how does it work?](what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md) ([Before you read](#71-before-you-read)).*
+
 ## 1. Abstract
 
 Software that smooths a noisy measurement stream, such as per-backend latencies, must pick a moving average. The pick sets its memory, its lag and how far outliers move it. Pick an exponentially weighted moving average (EWMA) when it runs online over many streams whose level drifts: it stores one number per stream. Pick a simple moving average when the contract is the mean of exactly the last $k$ samples. Pick a moving median when frequent outliers must not move the value, and a cumulative average when the level never drifts.
@@ -136,9 +138,18 @@ Requests arrive unevenly and samples get lost, so an average that assumes even, 
 
 A wrong parameter ranks backends by noise or by stale data, and a wrong label misleads the dashboard's reader [→]. An SMA or a moving median takes one integer, $k$ [\[3\]](../sources/moving-averages-wikipedia-moving-average.md#simple-moving-average), [\[6\]](../sources/moving-averages-wikipedia-moving-average.md#moving-median). An EWMA takes α or τ; with history, α can be fitted by minimizing squared one-step forecast errors [\[10\]](../sources/ewma-wikipedia-exponential-smoothing.md#optimization). Its seed, usually the first sample, weighs heavily on early values, more so for small α [\[14\]](../sources/ewma-wikipedia-exponential-smoothing.md#choosing-the-initial-smoothed-value). Its labels mislead: Linux's "1-minute" load average takes 63% of its weight from the last minute and 37% from before [\[15\]](../sources/ewma-wikipedia-load-computing.md#load-average). So label an EWMA by its time constant, not as a window [→].
 
-## 7. Where to go next
+## 7. Appendix
 
-- [What is an EWMA, and how does it work?](what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md)
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 7.1 Before you read
+
+- [What is an EWMA (exponentially weighted moving average), and how does it work?](what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md) (about 12 min): The whole algorithm is one line: $s_t = \alpha x_t + (1-\alpha) s_{t-1}$.
+
+### 7.2 Where to go next
+
+<!-- /sllmwiki:reading-order -->
+
 - How does Holt's double exponential smoothing follow a trend, where a plain EWMA does poorly [\[16\]](../sources/ewma-wikipedia-exponential-smoothing.md#double-exponential-smoothing-holt-linear)? (Not yet a narrative.)
 
 ## 8. References
@@ -177,8 +188,8 @@ A wrong parameter ranks backends by noise or by stale data, and a wrong label mi
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-23
-- **Last modified:** 2026-11-24
-- **Words:** 2,050 (about 9 min)
+- **Last modified:** 2026-12-01
+- **Words:** 2,037 (about 9 min)
 - **History:**
   - 2.1 (2026-11-24): Lint: the CA's outlier effect fades as 200/n rather than staying; a skipped sample costs an EWMA information, not the ability to run; the base-scenario win stated by what separates the candidates; the diagram asks only conditions the scenarios change; equal lag of SMA and EWMA derived; the EWMA's blue used for its pick; delta t as in the EWMA narrative
   - 2.0 (2026-11-24): Regenerated under sllmwiki 1.4.0's guides: one base scenario, a latency per backend for 10,000 backends; each candidate wins when one condition changes; the decision diagram asks exactly those three conditions; three SVG charts of weights, one outlier and a step; every number recomputed

@@ -26,7 +26,7 @@ reader_annotations = false  # true: readers' own annotations, [* date username] 
 max_words = 1300            # 1.4.0's guides ask for an example set up in full and each source view stated; the distributed-system brief needs about 1,240
 
 [structural-llm-wiki-templates.technical_brief_overview]
-max_words = 2600            # a toy build-up, worked steps and their captions; the EWMA brief needs about 2,480
+max_words = 2800            # a toy build-up, worked steps and their captions; the Raft brief needs about 2,660 after the 1.5 lint
 
 [structural-llm-wiki-templates.survey]
 max_words = 2600            # figures' captions and worked tensions; the design-tenets survey needs about 2,450

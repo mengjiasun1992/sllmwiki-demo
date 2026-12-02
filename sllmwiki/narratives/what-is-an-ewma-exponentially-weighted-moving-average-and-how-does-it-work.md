@@ -194,21 +194,26 @@ On server A, 104 ms resets the state to 104 [\[22\]](../sources/ewma-finagle-pea
 - **Larger is not smoother.** A larger smoothing factor smooths less; $\alpha = 1$ just returns the latest sample [\[1\]](../sources/ewma-wikipedia-exponential-smoothing.md#basic-simple-exponential-smoothing).
 - **A 1-minute load average is not a 1-minute window.** It covers all data since start; the last minute contributes about 63% [\[10\]](../sources/ewma-wikipedia-load-computing.md#load-average).
 
-## 10. Where to go next
+## 10. Appendix
 
-- [When should software use an EWMA instead of other moving averages?](when-should-software-use-an-ewma-instead-of-other-moving-averages.md)
+<!-- sllmwiki:reading-order: written by sllmwiki finish-narrative and wiki-check; your own next reads go after its end -->
+
+### 10.1 Where to go next
+
+- [When should software use an EWMA instead of other moving averages?](when-should-software-use-an-ewma-instead-of-other-moving-averages.md) (about 9 min): An EWMA stores one number per stream; a $k$-sample window stores $k$ samples.
+
+<!-- /sllmwiki:reading-order -->
+
 - How does power-of-two-choices load balancing work? (not yet a narrative)
 - How do EWMA control charts set their limits? (not yet a narrative)
 
-## 11. Appendix
-
-### 11.1 Linux keeps α as a fixed-point constant
+### 10.2 Linux keeps α as a fixed-point constant
 
 When samples arrive evenly, $\alpha$ is computed once [\[3\]](../sources/ewma-wikipedia-exponential-smoothing.md#time-constant). Linux updates its load averages about every 5 s, in fixed point with 11 fractional bits, so 1.0 is 2048 [\[27\]](../sources/ewma-wikipedia-load-computing.md#linux-as-an-example). It keeps $e^{-5/60}$, the old state's weight for the 1-minute average, as 1884 [\[27\]](../sources/ewma-wikipedia-load-computing.md#linux-as-an-example). Check: $e^{-5/60} = 0.920$, and $0.920 \cdot 2048 = 1884$. The new sample's weight is $1 - 1884/2048 = 0.08$. The 5- and 15-minute averages use 2014 and 2037 [\[27\]](../sources/ewma-wikipedia-load-computing.md#linux-as-an-example).
 
-## 12. References
+## 11. References
 
-### 12.1 Sources read
+### 11.1 Sources read
 
 - [ewma-finagle-ema-source](../sources/ewma-finagle-ema-source.md): the time-decayed update, seeding, reading and the monotonic clock.
 - [ewma-finagle-peak-ewma-source](../sources/ewma-finagle-peak-ewma-source.md): peak EWMA, its time constant and half-life, and the load it reports.
@@ -219,7 +224,7 @@ When samples arrive evenly, $\alpha$ is computed once [\[3\]](../sources/ewma-wi
 - [ewma-wikipedia-load-computing](../sources/ewma-wikipedia-load-computing.md): load averages and Linux's fixed-point update.
 - [ewma-wikipedia-ewma-chart](../sources/ewma-wikipedia-ewma-chart.md): EWMA control charts and their typical smoothing factors.
 
-### 12.2 Citations
+### 11.2 Citations
 
 1. [ewma-wikipedia-exponential-smoothing: Basic (simple) exponential smoothing](../sources/ewma-wikipedia-exponential-smoothing.md#basic-simple-exponential-smoothing)
 2. [moving-averages-wikipedia-moving-average: Exponential moving average](../sources/moving-averages-wikipedia-moving-average.md#exponential-moving-average)
@@ -249,15 +254,15 @@ When samples arrive evenly, $\alpha$ is computed once [\[3\]](../sources/ewma-wi
 26. [ewma-wikipedia-exponential-smoothing: Double exponential smoothing (Holt linear)](../sources/ewma-wikipedia-exponential-smoothing.md#double-exponential-smoothing-holt-linear)
 27. [ewma-wikipedia-load-computing: Linux as an example](../sources/ewma-wikipedia-load-computing.md#linux-as-an-example)
 
-## 13. Metadata
+## 12. Metadata
 
 - **Version:** 3.1
 - **Template:** technical_brief_overview
 - **Language:** en
 - **Model:** claude-opus-5-5
 - **Created:** 2026-10-23
-- **Last modified:** 2026-11-24
-- **Words:** 2,796 (about 12 min)
+- **Last modified:** 2026-12-01
+- **Words:** 2,779 (about 12 min)
 - **History:**
   - 3.1 (2026-11-24): Lint: the walkthrough is the basic Ema run alone, and Finagle's balancer reads it through peak EWMA's locked get(); the client opts into p2cPeakEwma; peak EWMA's numbers caveated for P2C's reads between samples; the seed's weight and a skipped hop written out; the monotonic clock cited to peak EWMA's own code; the Linux fixed-point variant moved to the Appendix
   - 3.0 (2026-11-24): Regenerated under sllmwiki 1.4.0's guides: a new spine on one load balancer ranking servers by latency; a hand-computed toy before server A; the time constant and uneven gaps worked out; Peak EWMA with the code's zero-RTT blend on each read; two SVG charts of the weights and of an outlier

@@ -1,6 +1,6 @@
 # distributed-system-design
 
-<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check --fix; edit tags.yaml and the manifests instead -->
+<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check; edit tags.yaml and the manifests instead -->
 
 Design tenets and principles for building distributed systems: failure, consistency, scalability, idempotency, backpressure
 
@@ -13,9 +13,11 @@ Design tenets and principles for building distributed systems: failure, consiste
 
 ## Narratives
 
-- [What are the common design tenets and principles for distributed systems?](../narratives/what-are-the-common-design-tenets-and-principles-for-distributed-systems.md) · 12 min
-- [What is a distributed system?](../narratives/what-is-a-distributed-system.md) · 6 min (supporting)
-- [How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?](../narratives/how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md) · 12 min (supporting)
+In the order to read them.
+
+1. [What is a distributed system?](../narratives/what-is-a-distributed-system.md) · 6 min (supporting)
+2. [What are the common design tenets and principles for distributed systems?](../narratives/what-are-the-common-design-tenets-and-principles-for-distributed-systems.md) · 12 min
+3. [How does Raft elect a leader and keep every server's log consistent through crashes and network partitions?](../narratives/how-does-raft-elect-a-leader-and-keep-every-servers-log-consistent.md) · 15 min (supporting)
 
 ## Sources
 

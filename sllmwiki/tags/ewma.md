@@ -1,6 +1,6 @@
 # ewma
 
-<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check --fix; edit tags.yaml and the manifests instead -->
+<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check; edit tags.yaml and the manifests instead -->
 
 The exponentially weighted moving average: its recurrence, smoothing factor, and uses in software
 
@@ -8,8 +8,10 @@ The exponentially weighted moving average: its recurrence, smoothing factor, and
 
 ## Narratives
 
-- [What is an EWMA (exponentially weighted moving average), and how does it work?](../narratives/what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md) · 12 min
-- [When should software use an EWMA instead of other moving averages?](../narratives/when-should-software-use-an-ewma-instead-of-other-moving-averages.md) · 9 min
+In the order to read them.
+
+1. [What is an EWMA (exponentially weighted moving average), and how does it work?](../narratives/what-is-an-ewma-exponentially-weighted-moving-average-and-how-does-it-work.md) · 12 min
+2. [When should software use an EWMA instead of other moving averages?](../narratives/when-should-software-use-an-ewma-instead-of-other-moving-averages.md) · 9 min
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # calm-theorem
 
-<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check --fix; edit tags.yaml and the manifests instead -->
+<!-- sllmwiki:generated: rewritten by sllmwiki wiki-check; edit tags.yaml and the manifests instead -->
 
 The CALM theorem: consistency as logical monotonicity, which distributed programs need no coordination
 
@@ -8,8 +8,10 @@ The CALM theorem: consistency as logical monotonicity, which distributed program
 
 ## Narratives
 
-- [What does "Keeping CALM: When Distributed Consistency is Easy" argue, and is it worth reading in full?](../narratives/what-does-keeping-calm-argue-and-is-it-worth-reading-in-full.md) · 10 min
-- [What are the common design tenets and principles for distributed systems?](../narratives/what-are-the-common-design-tenets-and-principles-for-distributed-systems.md) · 12 min (supporting)
+In the order to read them.
+
+1. [What does "Keeping CALM: When Distributed Consistency is Easy" argue, and is it worth reading in full?](../narratives/what-does-keeping-calm-argue-and-is-it-worth-reading-in-full.md) · 10 min, needs [What is a distributed system?](../narratives/what-is-a-distributed-system.md)
+2. [What are the common design tenets and principles for distributed systems?](../narratives/what-are-the-common-design-tenets-and-principles-for-distributed-systems.md) · 12 min (supporting), needs [What is a distributed system?](../narratives/what-is-a-distributed-system.md)
 
 ## Sources
 
