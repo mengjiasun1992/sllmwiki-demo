@@ -46,3 +46,10 @@ pdf_book = true             # a PDF: share, print, read anywhere
 epub_book = true            # an EPUB: e-readers and phones
 title = "Structural LLM Wiki Demo" # the book's title, on its cover and in readers' libraries; empty: the repository's name
 author = "Mengjia Sun and Agent" # its author; empty: the title
+create = "gh release create {version} --target {commit} --title {title} --notes-file {notes}" # the command that creates a release on your host, with {version} (a pushed tag), {commit}, {title} and {notes} (the notes' file); it prints the link. "": hand off to you
+
+[structural-llm-wiki-review]
+enabled = true              # false: post no review; the description, its checklist unticked, goes in a final commit
+publish = "gh pr create --base {base} --head {branch} --title {title} --body-file {body}" # the command, with {base}, {branch}, {title} and {body} (the description's file); it prints the link. "": hand off to you
+checks = "auto"             # "local": a run runs sllmwiki ci before posting; "auto": your CI runs it on every review
+browse = "https://github.com/mengjiasun1992/sllmwiki-demo/blob/main/{path}" # a file's web page on the default branch, with {path}: the index's map then links to each tag's page; "": no links
